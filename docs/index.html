@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Link Extractor Pro - Professional link extraction, validation, and export tool for Chrome. Extract, filter, and validate all links from any webpage.">
+    <meta name="keywords" content="link extractor, URL extractor, link grabber, link scraper, SEO tools, web developer tools">
+    <meta property="og:title" content="Link Extractor Pro - Extract & Validate All Website Links">
+    <meta property="og:description" content="Professional link extraction tool with link health checking, filter presets, and Airtable/Notion integration.">
+    <meta property="og:type" content="website">
+    <title>Link Extractor Pro - Extract & Validate All Website Links</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9fafb;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 3em;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        header p {
+            font-size: 1.3em;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 14px 32px;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background-color: white;
+            color: #667eea;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-secondary {
+            background-color: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        section h2 {
+            font-size: 2.5em;
+            margin-bottom: 40px;
+            text-align: center;
+            color: #1a202c;
+        }
+
+        section h3 {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            color: #2d3748;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .feature-icon {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        .why-section {
+            background: white;
+            border-radius: 8px;
+            padding: 40px;
+            margin-bottom: 40px;
+        }
+
+        .why-section h3 {
+            margin-bottom: 20px;
+        }
+
+        .why-list {
+            list-style: none;
+        }
+
+        .why-list li {
+            padding: 12px 0;
+            padding-left: 30px;
+            position: relative;
+            color: #555;
+        }
+
+        .why-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            margin-bottom: 40px;
+        }
+
+        .comparison-table th {
+            background-color: #667eea;
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .comparison-table td {
+            padding: 15px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .comparison-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .comparison-table tr:nth-child(even) {
+            background-color: #f7fafc;
+        }
+
+        .pricing-section {
+            background: white;
+            border-radius: 8px;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .pricing-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .pricing-box h3 {
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        .price {
+            font-size: 3em;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        .testimonial {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .testimonial p {
+            font-style: italic;
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            color: #2d3748;
+        }
+
+        .testimonial-role {
+            color: #667eea;
+            font-size: 0.9em;
+        }
+
+        footer {
+            background-color: #1a202c;
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        footer a {
+            color: #667eea;
+            text-decoration: none;
+            margin: 0 15px;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        .footer-links {
+            margin-bottom: 20px;
+        }
+
+        .footer-bottom {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #2d3748;
+            color: #a0aec0;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+
+            header p {
+                font-size: 1.1em;
+            }
+
+            section h2 {
+                font-size: 2em;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .comparison-table {
+                font-size: 0.9em;
+            }
+
+            .comparison-table th,
+            .comparison-table td {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Link Extractor Pro</h1>
+            <p>Extract, Filter & Validate All Website Links in Seconds</p>
+            <div class="cta-buttons">
+                <a href="https://chromewebstore.google.com/detail/link-extractor-pro/pfaekiddgmkkkkghmmmjfaecmkigjoch" class="btn btn-primary">Add to Chrome</a>
+                <a href="#features" class="btn btn-secondary">Learn More</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="features">
+        <div class="container">
+            <h2>Powerful Features for Link Management</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🔗</div>
+                    <h3>Complete Link Extraction</h3>
+                    <p>Extract all links from any webpage with a single click. Captures anchors, images, videos, scripts, and hidden elements from any website.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🧠</div>
+                    <h3>Smart Categorization</h3>
+                    <p>Automatic sorting into Documents, Media, External, Internal, Resources, and Archives. Visual badges for quick identification.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🔍</div>
+                    <h3>Powerful Filtering</h3>
+                    <p>Filter by type, domain, or text. Advanced regex filtering for power users. Quick extension filters for PDF, DOC, XLS, IMG, VID, AUD.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">💾</div>
+                    <h3>Filter Presets</h3>
+                    <p>Save your complex filter combinations for quick access. Apply presets with one click across different websites.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🩺</div>
+                    <h3>Link Health Checker</h3>
+                    <p>Verify if links are working, redirecting, or broken. Batch check all visible links with color-coded status indicators.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">📤</div>
+                    <h3>Multiple Export Options</h3>
+                    <p>Copy to clipboard, export to CSV, open in new tabs, or download files. Direct integration with Airtable and Notion.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section style="background-color: white;">
+        <div class="container">
+            <h2>Perfect For</h2>
+            <div class="features-grid">
+                <div class="why-section">
+                    <h3>🔍 SEO Professionals</h3>
+                    <p>Audit internal and external link structures. Find broken links. Extract competitor backlinks. Export clean data for client reporting.</p>
+                </div>
+
+                <div class="why-section">
+                    <h3>📚 Researchers</h3>
+                    <p>Collect and categorize reference links. Filter document links. Send materials to Notion. Ensure no valuable sources are lost.</p>
+                </div>
+
+                <div class="why-section">
+                    <h3>📝 Content Creators</h3>
+                    <p>Aggregate articles and resources. Extract media assets. Verify links before publishing. Maintain swipe files in Airtable.</p>
+                </div>
+
+                <div class="why-section">
+                    <h3>👨‍💻 Web Developers</h3>
+                    <p>Analyze page structure. Test link validity. Extract asset references. Ensure quality assurance across projects.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <h2>Why Choose Link Extractor Pro?</h2>
+            <div class="why-section">
+                <h3>🚀 Lightweight & Fast</h3>
+                <ul class="why-list">
+                    <li>Only 34KB - won't slow down your browser</li>
+                    <li>Instant page scanning and link extraction</li>
+                    <li>Smooth, responsive interface</li>
+                </ul>
+            </div>
+
+            <div class="why-section">
+                <h3>🔒 Privacy First</h3>
+                <ul class="why-list">
+                    <li>All processing happens locally on your machine</li>
+                    <li>No data sent to external servers</li>
+                    <li>No tracking or analytics</li>
+                    <li>Your browsing data stays private</li>
+                </ul>
+            </div>
+
+            <div class="why-section">
+                <h3>🎯 Professional Grade</h3>
+                <ul class="why-list">
+                    <li>Link health checking - unique feature</li>
+                    <li>Filter presets for power users</li>
+                    <li>Direct Airtable and Notion integration</li>
+                    <li>Advanced regex filtering</li>
+                </ul>
+            </div>
+
+            <div class="why-section">
+                <h3>🎨 Beautiful Design</h3>
+                <ul class="why-list">
+                    <li>Light and dark mode support</li>
+                    <li>Follows your system preference</li>
+                    <li>Clean, intuitive interface</li>
+                    <li>Keyboard shortcuts for power users</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section style="background-color: white;">
+        <div class="container">
+            <h2>How It Works</h2>
+            <div style="background: white; padding: 40px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);">
+                <ol style="font-size: 1.1em; line-height: 2; color: #555;">
+                    <li><strong>Install</strong> Link Extractor Pro from the Chrome Web Store</li>
+                    <li><strong>Pin</strong> the extension to your toolbar for easy access</li>
+                    <li><strong>Navigate</strong> to any webpage you want to analyze</li>
+                    <li><strong>Click</strong> the Link Extractor Pro icon to scan the page</li>
+                    <li><strong>Filter</strong> or search for specific links using the powerful filtering engine</li>
+                    <li><strong>Check</strong> link health status with one click (optional)</li>
+                    <li><strong>Export</strong> your links to CSV, clipboard, Airtable, or Notion</li>
+                </ol>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <h2>What Users Say</h2>
+
+            <div class="testimonial">
+                <p>"I needed something lightweight for quick page audits during client calls. The fact that this checks link status and lets me dump everything straight into Airtable makes it my new default tool."</p>
+                <div class="testimonial-author">Sarah Jenkins</div>
+                <div class="testimonial-role">Senior SEO Strategist</div>
+            </div>
+
+            <div class="testimonial">
+                <p>"When I'm reviewing a bibliography page with hundreds of citations, this extension lets me extract just the PDF links and send them to my Notion database in about three seconds. It's brilliant."</p>
+                <div class="testimonial-author">Dr. Marcus Chen</div>
+                <div class="testimonial-role">University Professor & Researcher</div>
+            </div>
+
+            <div class="testimonial">
+                <p>"I curate over 50 links a week for my newsletter. The link health checker alone saves me from the embarrassment of sending dead links to my subscribers."</p>
+                <div class="testimonial-author">Elena Rodriguez</div>
+                <div class="testimonial-role">Newsletter Author & Content Marketer</div>
+            </div>
+        </div>
+    </section>
+
+    <section style="background-color: white;">
+        <div class="container">
+            <h2>Pricing</h2>
+            <div class="pricing-section">
+                <div class="pricing-box">
+                    <h3>Completely Free</h3>
+                    <p style="font-size: 1.1em; margin: 15px 0;">All features included. No hidden costs. No premium tier.</p>
+                    <div class="price">$0</div>
+                    <a href="https://chromewebstore.google.com/detail/link-extractor-pro/pfaekiddgmkkkkghmmmjfaecmkigjoch" class="btn btn-primary" style="margin-top: 20px;">Add to Chrome Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <h2>Comparison with Other Tools</h2>
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Feature</th>
+                        <th>Link Extractor Pro</th>
+                        <th>Link Grabber</th>
+                        <th>URL Extractor</th>
+                        <th>Link Extractor & Manager</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Link Extraction</strong></td>
+                        <td>✓</td>
+                        <td>✓</td>
+                        <td>✓</td>
+                        <td>✓</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Link Health Checker</strong></td>
+                        <td>✓</td>
+                        <td>✗</td>
+                        <td>✗</td>
+                        <td>✗</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Filter Presets</strong></td>
+                        <td>✓</td>
+                        <td>✗</td>
+                        <td>✗</td>
+                        <td>✗</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Airtable Integration</strong></td>
+                        <td>✓</td>
+                        <td>✗</td>
+                        <td>✗</td>
+                        <td>✗</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Notion Integration</strong></td>
+                        <td>✓</td>
+                        <td>✗</td>
+                        <td>✗</td>
+                        <td>✗</td>
+                    </tr>
+                    <tr>
+                        <td><strong>CSV Export</strong></td>
+                        <td>✓</td>
+                        <td>✗</td>
+                        <td>✓</td>
+                        <td>✓</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Regex Filtering</strong></td>
+                        <td>✓</td>
+                        <td>✗</td>
+                        <td>✗</td>
+                        <td>✓</td>
+                    </tr>
+                    <tr>
+                        <td><strong>File Size</strong></td>
+                        <td>34 KB</td>
+                        <td>675 KB</td>
+                        <td>512 KB</td>
+                        <td>146 KB</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Privacy Focus</strong></td>
+                        <td>✓</td>
+                        <td>✓</td>
+                        <td>✓</td>
+                        <td>✓</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section style="background-color: white;">
+        <div class="container">
+            <h2>Privacy & Security</h2>
+            <div class="why-section">
+                <h3>Your Data is Your Own</h3>
+                <p>Link Extractor Pro is built with privacy as a core principle. All link extraction, filtering, and processing happens locally on your machine. We never send your browsing data to external servers, never track your activity, and never include analytics scripts.</p>
+                <p style="margin-top: 15px;">The only time data leaves your browser is when you explicitly choose to export to Airtable or Notion, and that's entirely under your control.</p>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <h2>Get Started Today</h2>
+            <div style="text-align: center; background: white; padding: 40px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);">
+                <p style="font-size: 1.2em; margin-bottom: 30px; color: #555;">Join thousands of researchers, SEO professionals, and developers using Link Extractor Pro</p>
+                <a href="https://chromewebstore.google.com/detail/link-extractor-pro/pfaekiddgmkkkkghmmmjfaecmkigjoch" class="btn btn-primary" style="font-size: 1.2em; padding: 16px 40px;">Add to Chrome - It's Free</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <a href="#features">Features</a>
+                <a href="https://github.com/akashsh0925/link-extractor-pro-launch-kit">GitHub</a>
+                <a href="https://github.com/akashsh0925/link-extractor-pro-launch-kit/issues">Support</a>
+                <a href="mailto:akashsh0925@gmail.com">Contact</a>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Link Extractor Pro. All rights reserved. | <a href="privacy.html">Privacy Policy</a> | <a href="terms.html">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

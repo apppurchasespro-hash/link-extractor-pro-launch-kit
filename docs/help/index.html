@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Link Extractor Pro Help & Documentation - Learn how to use all features of the link extraction extension.">
+    <title>Link Extractor Pro - Help & Documentation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9fafb;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+
+        .toc {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            margin: 30px 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .toc h2 {
+            margin-bottom: 20px;
+            color: #667eea;
+        }
+
+        .toc ul {
+            list-style: none;
+        }
+
+        .toc li {
+            padding: 8px 0;
+        }
+
+        .toc a {
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        .toc a:hover {
+            text-decoration: underline;
+        }
+
+        section {
+            background: white;
+            padding: 40px;
+            margin: 30px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        section h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #667eea;
+        }
+
+        section h3 {
+            color: #2d3748;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+
+        section p {
+            margin-bottom: 15px;
+            color: #555;
+        }
+
+        .step {
+            background: #f7fafc;
+            padding: 15px;
+            margin: 15px 0;
+            border-left: 4px solid #667eea;
+            border-radius: 4px;
+        }
+
+        .step strong {
+            color: #667eea;
+        }
+
+        code {
+            background: #f0f4f8;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            color: #d63384;
+        }
+
+        .feature-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .feature-list li {
+            padding: 10px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .feature-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .faq-item {
+            margin: 25px 0;
+        }
+
+        .faq-item strong {
+            color: #667eea;
+            font-size: 1.1em;
+        }
+
+        .faq-item p {
+            margin-top: 10px;
+            color: #555;
+        }
+
+        .keyboard-shortcuts {
+            background: #f7fafc;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .shortcut-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .shortcut-row:last-child {
+            border-bottom: none;
+        }
+
+        .shortcut-key {
+            background: white;
+            padding: 5px 10px;
+            border-radius: 4px;
+            border: 1px solid #cbd5e0;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            color: #2d3748;
+            min-width: 150px;
+        }
+
+        .shortcut-description {
+            color: #555;
+        }
+
+        .warning {
+            background: #fffaf0;
+            border-left: 4px solid #f6ad55;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 20px 0;
+        }
+
+        .warning strong {
+            color: #c05621;
+        }
+
+        .tip {
+            background: #f0fdf4;
+            border-left: 4px solid #86efac;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 20px 0;
+        }
+
+        .tip strong {
+            color: #166534;
+        }
+
+        footer {
+            background-color: #1a202c;
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        footer a {
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            section {
+                padding: 20px;
+            }
+
+            .shortcut-row {
+                flex-direction: column;
+            }
+
+            .shortcut-key {
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Link Extractor Pro</h1>
+            <p>Help & Documentation</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="toc">
+            <h2>Table of Contents</h2>
+            <ul>
+                <li><a href="#getting-started">Getting Started</a></li>
+                <li><a href="#basic-usage">Basic Usage</a></li>
+                <li><a href="#features">Features Guide</a></li>
+                <li><a href="#filtering">Filtering & Search</a></li>
+                <li><a href="#exporting">Exporting Links</a></li>
+                <li><a href="#keyboard-shortcuts">Keyboard Shortcuts</a></li>
+                <li><a href="#integrations">Integrations</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li><a href="#troubleshooting">Troubleshooting</a></li>
+            </ul>
+        </div>
+
+        <section id="getting-started">
+            <h2>Getting Started</h2>
+
+            <h3>Installation</h3>
+            <p>Link Extractor Pro is available on the Chrome Web Store. To install:</p>
+            <div class="step">
+                <strong>Step 1:</strong> Visit the <a href="https://chromewebstore.google.com/detail/link-extractor-pro/pfaekiddgmkkkkghmmmjfaecmkigjoch">Link Extractor Pro page</a> on the Chrome Web Store.
+            </div>
+            <div class="step">
+                <strong>Step 2:</strong> Click the "Add to Chrome" button.
+            </div>
+            <div class="step">
+                <strong>Step 3:</strong> Confirm the installation when prompted.
+            </div>
+            <div class="step">
+                <strong>Step 4:</strong> (Optional but recommended) Pin the extension to your toolbar by clicking the puzzle icon and selecting the pin icon next to Link Extractor Pro.
+            </div>
+
+            <h3>First Time Setup</h3>
+            <p>After installation, the extension is ready to use immediately with no configuration required. All features are enabled by default, and your preferences are automatically saved.</p>
+
+            <div class="tip">
+                <strong>Tip:</strong> Pinning the extension to your toolbar makes it easily accessible from any webpage. Simply click the puzzle icon in the top right of your browser, find Link Extractor Pro, and click the pin icon.
+            </div>
+        </section>
+
+        <section id="basic-usage">
+            <h2>Basic Usage</h2>
+
+            <h3>Extracting Links from a Webpage</h3>
+            <p>Extracting links is simple and takes just seconds:</p>
+            <div class="step">
+                <strong>Step 1:</strong> Navigate to any webpage you want to analyze.
+            </div>
+            <div class="step">
+                <strong>Step 2:</strong> Click the Link Extractor Pro icon in your toolbar.
+            </div>
+            <div class="step">
+                <strong>Step 3:</strong> The extension will automatically scan the page and display all found links.
+            </div>
+            <div class="step">
+                <strong>Step 4:</strong> Use the filters or search to narrow down the results as needed.
+            </div>
+
+            <h3>Understanding the Results</h3>
+            <p>When you extract links, the extension displays them in an organized list with the following information:</p>
+            <ul class="feature-list">
+                <li><strong>URL:</strong> The full web address of the link</li>
+                <li><strong>Link Text:</strong> The visible text of the link on the page</li>
+                <li><strong>Category:</strong> Automatic categorization (Document, Media, External, etc.)</li>
+                <li><strong>Type:</strong> The HTML element type (anchor, image, script, etc.)</li>
+                <li><strong>Status:</strong> Link health status (if checked)</li>
+            </ul>
+        </section>
+
+        <section id="features">
+            <h2>Features Guide</h2>
+
+            <h3>Link Categorization</h3>
+            <p>Link Extractor Pro automatically categorizes all extracted links into the following categories:</p>
+            <ul class="feature-list">
+                <li><strong>Documents:</strong> Links to PDF, DOC, XLS, and other document files</li>
+                <li><strong>Media:</strong> Links to images, videos, audio files, and other media</li>
+                <li><strong>External:</strong> Links pointing to different domains</li>
+                <li><strong>Internal:</strong> Links pointing to pages within the same domain</li>
+                <li><strong>Resources:</strong> Links to stylesheets, scripts, and other resources</li>
+                <li><strong>Archives:</strong> Links to ZIP, RAR, and other archive files</li>
+            </ul>
+
+            <h3>Quick Extension Filters</h3>
+            <p>Use quick filters to instantly show only specific file types:</p>
+            <ul class="feature-list">
+                <li><strong>PDF:</strong> Show only PDF document links</li>
+                <li><strong>DOC:</strong> Show only Word document links</li>
+                <li><strong>XLS:</strong> Show only Excel spreadsheet links</li>
+                <li><strong>IMG:</strong> Show only image links</li>
+                <li><strong>VID:</strong> Show only video links</li>
+                <li><strong>AUD:</strong> Show only audio links</li>
+            </ul>
+
+            <div class="tip">
+                <strong>Tip:</strong> You can combine multiple quick filters to narrow down results even further.
+            </div>
+
+            <h3>Theme Support</h3>
+            <p>Link Extractor Pro supports both light and dark modes. The extension automatically detects your system preference, but you can manually toggle between themes in the settings.</p>
+        </section>
+
+        <section id="filtering">
+            <h2>Filtering & Search</h2>
+
+            <h3>Text Search</h3>
+            <p>Search for specific links by typing in the search box. The search looks through both URLs and link text, so you can find links by any keyword.</p>
+
+            <h3>Filter by Link Type</h3>
+            <p>Use the category filters to show or hide specific link types. Click on a category to toggle it on or off.</p>
+
+            <h3>Filter by Domain</h3>
+            <p>Filter links by domain name. This is useful when you want to see only links to a specific website or exclude certain domains.</p>
+
+            <h3>Regular Expression (Regex) Filtering</h3>
+            <p>For advanced users, Link Extractor Pro supports regular expression filtering. This allows you to create complex filters for specific patterns.</p>
+
+            <div class="tip">
+                <strong>Example:</strong> To find all links containing "pdf" in the URL, use the regex pattern: <code>.*\.pdf$</code>
+            </div>
+
+            <h3>Filter Presets</h3>
+            <p>Save your filter combinations as presets for quick access. This is especially useful if you frequently use the same filter combinations.</p>
+            <div class="step">
+                <strong>To create a preset:</strong> Set up your filters, then click "Save as Preset" and give it a name.
+            </div>
+            <div class="step">
+                <strong>To use a preset:</strong> Click the preset name from the presets list to instantly apply all saved filters.
+            </div>
+            <div class="step">
+                <strong>To delete a preset:</strong> Click the delete icon next to the preset name.
+            </div>
+        </section>
+
+        <section id="exporting">
+            <h2>Exporting Links</h2>
+
+            <h3>Copy to Clipboard</h3>
+            <p>Copy selected links to your clipboard with one click. Each link is on a separate line, ready to paste into any application.</p>
+
+            <h3>Export to CSV</h3>
+            <p>Export all filtered links to a CSV file with complete metadata including URL, link text, category, and type. This is perfect for analysis in Excel or other spreadsheet applications.</p>
+
+            <h3>Open in New Tabs</h3>
+            <p>Open all filtered links simultaneously in new tabs. This is useful for quickly reviewing multiple pages.</p>
+
+            <div class="warning">
+                <strong>Warning:</strong> Opening many links at once may impact browser performance. Consider filtering first to reduce the number of tabs.
+            </div>
+
+            <h3>Download Files</h3>
+            <p>Directly download files linked from the page. Select the files you want to download and click "Download".</p>
+
+            <h3>Export to Airtable</h3>
+            <p>Send your extracted links directly to an Airtable base. You'll need to authenticate with your Airtable account the first time.</p>
+
+            <h3>Export to Notion</h3>
+            <p>Export links to a Notion database. You'll need to authenticate with your Notion account and select the target database.</p>
+        </section>
+
+        <section id="keyboard-shortcuts">
+            <h2>Keyboard Shortcuts</h2>
+
+            <p>Link Extractor Pro supports the following keyboard shortcuts for faster workflow:</p>
+
+            <div class="keyboard-shortcuts">
+                <div class="shortcut-row">
+                    <div class="shortcut-key">Ctrl+Shift+L (Windows/Linux)<br>Cmd+Shift+L (Mac)</div>
+                    <div class="shortcut-description">Open Link Extractor Pro</div>
+                </div>
+                <div class="shortcut-row">
+                    <div class="shortcut-key">Ctrl+A</div>
+                    <div class="shortcut-description">Select all links</div>
+                </div>
+                <div class="shortcut-row">
+                    <div class="shortcut-key">Ctrl+C</div>
+                    <div class="shortcut-description">Copy selected links</div>
+                </div>
+                <div class="shortcut-row">
+                    <div class="shortcut-key">Ctrl+E</div>
+                    <div class="shortcut-description">Export to CSV</div>
+                </div>
+                <div class="shortcut-row">
+                    <div class="shortcut-key">Ctrl+H</div>
+                    <div class="shortcut-description">Check link health</div>
+                </div>
+                <div class="shortcut-row">
+                    <div class="shortcut-key">Escape</div>
+                    <div class="shortcut-description">Close the popup</div>
+                </div>
+            </div>
+
+            <div class="tip">
+                <strong>Tip:</strong> You can customize keyboard shortcuts in the extension settings. Go to Chrome Settings > Extensions > Link Extractor Pro > Keyboard Shortcuts.
+            </div>
+        </section>
+
+        <section id="integrations">
+            <h2>Integrations</h2>
+
+            <h3>Airtable Integration</h3>
+            <p>Link Extractor Pro can export links directly to Airtable. To set up:</p>
+            <div class="step">
+                <strong>Step 1:</strong> Click "Export to Airtable" in the extension.
+            </div>
+            <div class="step">
+                <strong>Step 2:</strong> Authenticate with your Airtable account.
+            </div>
+            <div class="step">
+                <strong>Step 3:</strong> Select the base and table where you want to save the links.
+            </div>
+            <div class="step">
+                <strong>Step 4:</strong> Click "Export" to send the links.
+            </div>
+
+            <h3>Notion Integration</h3>
+            <p>Export links to Notion for better organization and collaboration:</p>
+            <div class="step">
+                <strong>Step 1:</strong> Click "Export to Notion" in the extension.
+            </div>
+            <div class="step">
+                <strong>Step 2:</strong> Authenticate with your Notion account.
+            </div>
+            <div class="step">
+                <strong>Step 3:</strong> Select the database where you want to save the links.
+            </div>
+            <div class="step">
+                <strong>Step 4:</strong> Click "Export" to send the links.
+            </div>
+
+            <div class="tip">
+                <strong>Tip:</strong> You only need to authenticate once. The extension will remember your credentials for future exports.
+            </div>
+        </section>
+
+        <section id="faq">
+            <h2>Frequently Asked Questions</h2>
+
+            <div class="faq-item">
+                <strong>Q: Is my data private?</strong>
+                <p>A: Yes, absolutely. All link extraction and processing happens locally on your machine. We never send your browsing data to our servers, and we don't track your activity.</p>
+            </div>
+
+            <div class="faq-item">
+                <strong>Q: Does Link Extractor Pro work on all websites?</strong>
+                <p>A: Yes, it works on any website you can visit in Chrome. However, some websites with heavy JavaScript may require a moment for the page to fully load before extraction.</p>
+            </div>
+
+            <div class="faq-item">
+                <strong>Q: Can I extract links from multiple pages at once?</strong>
+                <p>A: Currently, the extension extracts links from the current page. To extract from multiple pages, you'll need to visit each page and extract separately. However, you can save presets to speed up the process.</p>
+            </div>
+
+            <div class="faq-item">
+                <strong>Q: What does the Link Health Checker do?</strong>
+                <p>A: The Link Health Checker verifies if links are working (200), redirecting (301/302), or broken (404/500). It helps ensure the quality of your extracted links.</p>
+            </div>
+
+            <div class="faq-item">
+                <strong>Q: How do I save filter presets?</strong>
+                <p>A: Set up your filters, then click "Save as Preset" and give it a name. Your presets will be saved locally and available for future use.</p>
+            </div>
+
+            <div class="faq-item">
+                <strong>Q: Can I export links to formats other than CSV?</strong>
+                <p>A: Currently, CSV is the primary export format. You can also copy to clipboard or export directly to Airtable or Notion.</p>
+            </div>
+
+            <div class="faq-item">
+                <strong>Q: Is there a limit to how many links I can extract?</strong>
+                <p>A: No, there's no limit. The extension can handle pages with thousands of links.</p>
+            </div>
+
+            <div class="faq-item">
+                <strong>Q: Does Link Extractor Pro work offline?</strong>
+                <p>A: Yes, the core extraction features work offline. However, the Link Health Checker requires an internet connection to verify link status.</p>
+            </div>
+
+            <div class="faq-item">
+                <strong>Q: How do I contact support?</strong>
+                <p>A: For support, please visit our <a href="https://github.com/akashsh0925/link-extractor-pro-launch-kit/issues">GitHub Issues page</a> or email us at <a href="mailto:akashsh0925@gmail.com">akashsh0925@gmail.com</a>.</p>
+            </div>
+        </section>
+
+        <section id="troubleshooting">
+            <h2>Troubleshooting</h2>
+
+            <h3>Extension not showing any links</h3>
+            <p><strong>Solution:</strong> Make sure the page has fully loaded before clicking the extension. Some websites load links dynamically, so wait a moment and try again.</p>
+
+            <h3>Link Health Checker is slow</h3>
+            <p><strong>Solution:</strong> Checking the health of many links can take time. If you have hundreds of links, consider filtering first to reduce the number of links to check.</p>
+
+            <h3>Export to Airtable or Notion not working</h3>
+            <p><strong>Solution:</strong> Make sure you've properly authenticated with your Airtable or Notion account. Try logging out and logging back in through the extension settings.</p>
+
+            <h3>Keyboard shortcuts not working</h3>
+            <p><strong>Solution:</strong> Check if another extension is using the same keyboard shortcut. You can customize the shortcuts in Chrome Settings > Extensions > Link Extractor Pro > Keyboard Shortcuts.</p>
+
+            <h3>Extension is slow or using too much memory</h3>
+            <p><strong>Solution:</strong> Try filtering the links to reduce the number displayed. Close the extension popup when not in use. If the issue persists, try restarting your browser.</p>
+
+            <h3>Still having issues?</h3>
+            <p>If you're still experiencing problems, please reach out to us:</p>
+            <ul class="feature-list">
+                <li><a href="https://github.com/akashsh0925/link-extractor-pro-launch-kit/issues">Report an issue on GitHub</a></li>
+                <li><a href="mailto:akashsh0925@gmail.com">Email us directly</a></li>
+            </ul>
+        </section>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p><strong>Link Extractor Pro Help & Documentation</strong></p>
+            <p style="margin-top: 15px; color: #a0aec0;">
+                <a href="/">Home</a> | 
+                <a href="https://github.com/akashsh0925/link-extractor-pro-launch-kit">GitHub</a> | 
+                <a href="https://github.com/akashsh0925/link-extractor-pro-launch-kit/issues">Support</a> | 
+                <a href="mailto:akashsh0925@gmail.com">Contact</a>
+            </p>
+            <p style="margin-top: 20px; color: #a0aec0;">&copy; 2026 Link Extractor Pro. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
